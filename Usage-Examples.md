@@ -35,12 +35,20 @@ An Example of a simple GET API and a Socket function:
 		return true;
 	}
 
-	narf.configure( {
+	var narfHttp = new narf.HttpServer().start( 8080 );
 
-		"port" : 8080
+	narfHttp.addAPI( {
+		functions : HTTPFunctions,
+		datalimit : 1e6
+	} );
 
-	} ).then( narf.startHTTPServer( APIFunctions , function(){
+	narfHttp.on( 'port', function( data ){
+		console.log( 'started server on port',data );
 
-		narf.narfSocketServer( SocketFunctions, connectionHandler );
-
-	} ) );
+		narfHttp.addWebSocket( {
+			functions : SocketFunctions,
+			request : socketConnectionHandler,
+			asc : false,
+			protocol : 'echo-protocol'
+		} );
+	} );
