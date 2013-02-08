@@ -38,7 +38,7 @@ An Example of a simple GET API and a Socket function:
 	var narfHttp = new narf.HttpServer().start( 8080 );
 
 	narfHttp.addAPI( {
-		functions : HTTPFunctions,
+		functions : APIFunctions,
 		datalimit : 1e6
 	} );
 
