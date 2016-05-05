@@ -1,5 +1,5 @@
 #### An Example of a simple GET API and a Socket function:
-
+```js
 	var narf = require( 'narf' );
 
 	var APIFunctions = {
@@ -52,10 +52,10 @@
 			protocol : 'echo-protocol'
 		} );
 	} );
-
+```
 
 #### Socket Client Example
-
+```html
     <!DOCTYPE html>
     <html>
         <head>
@@ -119,3 +119,4 @@
             </script>
         </body>
     </html>
+```
